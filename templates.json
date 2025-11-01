@@ -1,0 +1,30 @@
+[
+  {
+    "id": "d95ce43d-a628-43e1-a76b-73bd3ed7966c",
+    "filename": "Civil_AsIs_Data_Capture_Template (1).xlsx",
+    "filepath": "D:\\IT Projects\\CLAUDE-PROJECT\\backend\\generated_forms\\d95ce43d-a628-43e1-a76b-73bd3ed7966c.html",
+    "tableName": "mines_civil_survey",
+    "columns": [
+      "Concern Person Name",
+      "Process Area",
+      "Department Function",
+      "Current Task Description",
+      "Software Used",
+      "Input Data/Source",
+      "Output Generated",
+      "Output Format",
+      "Data Flow",
+      "Frequency",
+      "Key Stakeholders",
+      "Current Performance Indicators",
+      "Current Challenges",
+      "Manual Tasks Involved",
+      "Automation Potential",
+      "Integration Needs",
+      "Reporting Format",
+      "Improvement Opportunities/Suggestions",
+      "Remarks"
+    ],
+    "createdAt": "2025-10-28T11:13:26.364Z"
+  }
+]

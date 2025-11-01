@@ -1,0 +1,60 @@
+{
+  "biomedical_waste": {
+    "tableName": "kpi_env_biomedical_waste_data",
+    "fields": [
+      {
+        "name": "DATE",
+        "type": "date",
+        "required": true,
+        "label": "Date"
+      },
+      {
+        "name": "MONTH",
+        "type": "varchar(20)",
+        "required": true,
+        "label": "Month"
+      },
+      {
+        "name": "CONTAINER_TYPE",
+        "type": "varchar(20)",
+        "required": true,
+        "label": "Container Type"
+      },
+      {
+        "name": "WASTE_CATEGORY",
+        "type": "varchar(100)",
+        "required": true,
+        "label": "Waste Category"
+      },
+      {
+        "name": "ACTION_TYPE",
+        "type": "varchar(20)",
+        "required": true,
+        "label": "Action Type"
+      },
+      {
+        "name": "WEIGHT_GRAMS",
+        "type": "decimal(10,3)",
+        "required": false,
+        "label": "Weight (Grams)"
+      },
+      {
+        "name": "DEPARTMENT",
+        "type": "varchar(100)",
+        "required": false,
+        "label": "Department"
+      },
+      {
+        "name": "CONTAINER_DESCRIPTION",
+        "type": "varchar(255)",
+        "required": false,
+        "label": "Container Description"
+      }
+    ],
+    "primaryKey": [
+      "DATE",
+      "CONTAINER_TYPE",
+      "MONTH"
+    ]
+  }
+}

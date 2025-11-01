@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civil As-Is Data Capture Template</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #2c5aa0 0%, #1e3a5f 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .form-header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 4px;
+            background: #4CAF50;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .form-content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c5aa0;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e9ecef;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: #4CAF50;
+            margin-right: 12px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            font-weight: 500;
+            color: #2c5aa0;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .required {
+            color: #e74c3c;
+            margin-left: 3px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        select,
+        textarea {
+            padding: 12px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+            transform: translateY(-1px);
+        }
+
+        input[type="text"]:hover,
+        input[type="email"]:hover,
+        input[type="number"]:hover,
+        select:hover,
+        textarea:hover {
+            border-color: #d1d5db;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+
+        .submit-section {
+            background: #f8f9fa;
+            padding: 30px 40px;
+            margin: 0 -40px -40px -40px;
+            border-top: 1px solid #e9ecef;
+            text-align: center;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 200px;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3);
+        }
+
+        .submit-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .field-description {
+            font-size: 12px;
+            color: #6c757d;
+            margin-top: 4px;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+
+            .form-content {
+                padding: 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+
+            .form-header h1 {
+                font-size: 24px;
+            }
+
+            .submit-section {
+                padding: 20px;
+                margin: 0 -20px -20px -20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-header">
+            <h1>Civil_AsIs_Data_Capture_Template (1)</h1>
+            <p>Complete data capture form for civil engineering processes</p>
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="form-content">
+            <div id="message"></div>
+            
+            <form id="dataEntryForm">
+                <div class="section">
+                    <h2 class="section-title">Basic Information</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="concernPersonName">Concern Person Name <span class="required">*</span></label>
+                            <input type="text" id="concernPersonName" name="Concern Person Name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="processArea">Process Area <span class="required">*</span></label>
+                            <input type="text" id="processArea" name="Process Area" placeholder="Design & Planning" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="departmentFunction">Department Function <span class="required">*</span></label>
+                            <input type="text" id="departmentFunction" name="Department Function" placeholder="Design/Planning/Execution/QA-QC" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="softwareUsed">Software Used <span class="required">*</span></label>
+                            <input type="text" id="softwareUsed" name="Software Used" placeholder="AutoCAD/Primavera/Others" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="currentTaskDescription">Current Task Description <span class="required">*</span></label>
+                            <textarea id="currentTaskDescription" name="Current Task Description" rows="4" placeholder="Structural design calculation and drawing preparation" required></textarea>
+                            <div class="field-description">Provide detailed description of current tasks and responsibilities</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Data Flow & Output</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="inputDataSource">Input Data/Source <span class="required">*</span></label>
+                            <input type="text" id="inputDataSource" name="Input Data/Source" placeholder="Architectural drawings, Site survey data" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="outputGenerated">Output Generated <span class="required">*</span></label>
+                            <input type="text" id="outputGenerated" name="Output Generated" placeholder="Structural drawings, BOQ" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="outputFormat">Output Format <span class="required">*</span></label>
+                            <input type="text" id="outputFormat" name="Output Format" placeholder="DWG, PDF, Excel" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="frequency">Frequency <span class="required">*</span></label>
+                            <input type="text" id="frequency" name="Frequency" placeholder="Weekly" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="dataFlow">Data Flow <span class="required">*</span></label>
+                            <textarea id="dataFlow" name="Data Flow" rows="4" placeholder="Sequential - From Design to Execution" required></textarea>
+                            <div class="field-description">Describe the flow of data through the process</div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="keyStakeholders">Key Stakeholders <span class="required">*</span></label>
+                            <input type="text" id="keyStakeholders" name="Key Stakeholders" placeholder="Project Manager, Site Engineer, Client" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Performance & Challenges</h2>
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="currentPerformanceIndicators">Current Performance Indicators <span class="required">*</span></label>
+                            <textarea id="currentPerformanceIndicators" name="Current Performance Indicators" rows="4" placeholder="Drawing accuracy: 95%, Time per drawing: 4 hours" required></textarea>
+                            <div class="field-description">Specify measurable performance metrics and their current values</div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="currentChallenges">Current Challenges <span class="required">*</span></label>
+                            <textarea id="currentChallenges" name="Current Challenges" rows="4" placeholder="Manual coordination, Version control issues" required></textarea>
+                            <div class="field-description">List current pain points and bottlenecks in the process</div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="manualTasksInvolved">Manual Tasks Involved <span class="required">*</span></label>
+                            <textarea id="manualTasksInvolved" name="Manual Tasks Involved" rows="4" placeholder="Manual markup, Email coordination, File searching" required></textarea>
+                            <div class="field-description">Detail all manual tasks that could potentially be automated</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Automation & Improvements</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="automationPotential">Automation Potential <span class="required">*</span></label>
+                            <input type="text" id="automationPotential" name="Automation Potential" placeholder="High - Can automate markup and version control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="integrationNeeds">Integration Needs <span class="required">*</span></label>
+                            <input type="text" id="integrationNeeds" name="Integration Needs" placeholder="BIM integration, Document management system" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="reportingFormat">Reporting Format <span class="required">*</span></label>
+                            <input type="text" id="reportingFormat" name="Reporting Format" placeholder="Weekly progress reports, Monthly dashboards" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="improvementOpportunities">Improvement Opportunities/Suggestions <span class="required">*</span></label>
+                            <textarea id="improvementOpportunities" name="Improvement Opportunities/Suggestions" rows="4" placeholder="Implement digital markup tools, Centralized document system" required></textarea>
+                            <div class="field-description">Provide specific suggestions for process improvements</div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="remarks">Remarks <span class="required">*</span></label>
+                            <textarea id="remarks" name="Remarks" rows="4" placeholder="Sample entry for reference" required></textarea>
+                            <div class="field-description">Any additional comments or observations</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="submit-section">
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        Submit Form
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('dataEntryForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const messageDiv = document.getElementById('message');
+        const progressBar = document.getElementById('progressBar');
+
+        // Progress tracking
+        function updateProgress() {
+            const inputs = form.querySelectorAll('input[required], textarea[required], select[required]');
+            let filledInputs = 0;
+
+            inputs.forEach(input => {
+                if (input.value.trim() !== '') {
+                    filledInputs++;
+                }
+            });
+
+            const progress = (filledInputs / inputs.length) * 100;
+            progressBar.style.width = progress + '%';
+        }
+
+        // Add event listeners to track progress
+        form.addEventListener('input', updateProgress);
+        form.addEventListener('change', updateProgress);
+
+        // Initialize progress
+        updateProgress();
+
+        // Form submission
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="loading"></span>Submitting...';
+            messageDiv.innerHTML = '';
+
+            // Collect form data
+            const formData = new FormData(form);
+            const data = {};
+            
+            for (let [key, value] of formData.entries()) {
+                data[key] = value;
+            }
+
+            try {
+                const response = await fetch('http://localhost:4001/submit-form/d95ce43d-a628-43e1-a76b-73bd3ed7966c', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    // Success
+                    messageDiv.innerHTML = '<div class="message success">Form submitted successfully! Thank you for your submission.</div>';
+                    form.reset();
+                    updateProgress();
+                    
+                    // Scroll to top to show success message
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    throw new Error('Submission failed');
+                }
+            } catch (error) {
+                // Error
+                messageDiv.innerHTML = '<div class="message error">Error submitting form. Please try again later.</div>';
+                console.error('Error:', error);
+            } finally {
+                // Reset button
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Submit Form';
+            }
+        });
+
+        // Add smooth transitions to form elements
+        document.addEventListener('DOMContentLoaded', function() {
+            const formGroups = document.querySelectorAll('.form-group');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+
+            formGroups.forEach(group => {
+                group.style.opacity = '0';
+                group.style.transform = 'translateY(20px)';
+                group.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(group);
+            });
+        });
+    </script>
+</body>
+</html>
